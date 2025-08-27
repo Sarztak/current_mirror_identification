@@ -5,6 +5,7 @@ from loguru import logger
 from collections import defaultdict
 import re
 import itertools as it
+from itertools import combinations
 from dataclasses import dataclass
 import networkx as nx
 import matplotlib.pyplot as plt
@@ -39,6 +40,21 @@ def plot_graph(G):
     )
     plt.show()
 
+def make_device_graph(G):
+    """create a device-device graph if they are connected to same net"""
+    device_graph = nx.Graph()
+    net_nodes = [n for n in G.nodes() if n[0] == "net"] # identify nets 
+    for n in net_nodes: 
+        # identify all devices for net n
+        connected_devices = [d_name for _, d_name in G.neighbors(n)] 
+        for u, v in combinations(connected_devices, 2):
+            # add an edge between devices that share the same n
+            device_graph.add_edge(u, v) 
+
+    breakpoint()
+    
+    return device_graph
+
 def test_pyspice():
     parser = SpiceParser("nmos_current_mirror.cir") #parse the netlist
     circuit = parser.build_circuit() # build the circuit
@@ -63,7 +79,7 @@ def test_pyspice():
             cktg.add_node(("device", device))
             cktg.add_edge(("device", device), ("net", net), terminal=terminal)
 
-
+    device_graph = make_device_graph(cktg)
     breakpoint()    
     
 
