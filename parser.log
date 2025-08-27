@@ -1,0 +1,341 @@
+2025-08-26 15:50:48.459 | ERROR    | __main__:test_lcapy:21 - Unknown component spice while parsing "spice"
+Traceback (most recent call last):
+
+  File "C:\Users\sar31\Desktop\current mirror identification\main.py", line 32, in <module>
+    test_lcapy()
+    └ <function test_lcapy at 0x0000011E06A85240>
+
+> File "C:\Users\sar31\Desktop\current mirror identification\main.py", line 15, in test_lcapy
+    cct = Circuit("spice1.txt")
+          └ <class 'lcapy.circuit.Circuit'>
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\circuit.py", line 114, in __init__
+    super(Circuit, self).__init__(filename, allow_anon=allow_anon,
+          │        │              │                    └ False
+          │        │              └ 'spice1.txt'
+          │        └ 
+          └ <class 'lcapy.circuit.Circuit'>
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netlist.py", line 46, in __init__
+    super(Netlist, self).__init__(filename, context, allow_anon=allow_anon)
+          │        │              │         │                   └ False
+          │        │              │         └ None
+          │        │              └ 'spice1.txt'
+          │        └ 
+          └ <class 'lcapy.netlist.Netlist'>
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netlistmixin.py", line 44, in __init__
+    self.netfile_add(filename)
+    │    │           └ 'spice1.txt'
+    │    └ <function NetfileMixin.netfile_add at 0x0000011E05757130>
+    └
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netfile.py", line 142, in netfile_add
+    self._netfile_add(pathname)
+    │    │            └ 'spice1.txt'
+    │    └ <function NetfileMixin._netfile_add at 0x0000011E057571C0>
+    └
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netfile.py", line 175, in _netfile_add
+    self._add(line, namespace)
+    │    │    │     └ ''
+    │    │    └ 'spice\n'
+    │    └ <function NetfileMixin._add at 0x0000011E05757010>
+    └
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netfile.py", line 124, in _add
+    cpt = self._parse(string, namespace)
+          │    │      │       └ ''
+          │    │      └ 'spice'
+          │    └ <function NetfileMixin._parse at 0x0000011E05756EF0>
+          └
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netfile.py", line 86, in _parse
+    cpt = self.parser.parse(string, namespace, self)
+          │    │      │     │       │          └ 
+          │    │      │     │       └ ''
+          │    │      │     └ 'spice'
+          │    │      └ <function Parser.parse at 0x0000011E05756B00>
+          │    └ <lcapy.parser.Parser object at 0x0000011E069B1DE0>
+          └
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\parser.py", line 355, in parse
+    raise ValueError(
+
+ValueError: Unknown component spice while parsing "spice"
+2025-08-26 15:53:55.591 | ERROR    | __main__:test_lcapy:21 - Syntax error: Too many args when parsing D1 2 5 D1_model
+Expected format: Dname Np Nm
+Traceback (most recent call last):
+
+  File "C:\Users\sar31\Desktop\current mirror identification\main.py", line 32, in <module>
+    test_lcapy()
+    └ <function test_lcapy at 0x000001D738A58700>
+
+> File "C:\Users\sar31\Desktop\current mirror identification\main.py", line 15, in test_lcapy
+    cct = Circuit("spice1.cir")
+          └ <class 'lcapy.circuit.Circuit'>
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\circuit.py", line 114, in __init__
+    super(Circuit, self).__init__(filename, allow_anon=allow_anon,
+          │        │              │                    └ False
+          │        │              └ 'spice1.cir'
+          │        └ * SPICE Netlist
+          │          * Nodes: 2 = B, 3 = C, 5 = E
+          │          
+          │          * Diode
+          └ <class 'lcapy.circuit.Circuit'>
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netlist.py", line 46, in __init__
+    super(Netlist, self).__init__(filename, context, allow_anon=allow_anon)
+          │        │              │         │                   └ False
+          │        │              │         └ None
+          │        │              └ 'spice1.cir'
+          │        └ * SPICE Netlist
+          │          * Nodes: 2 = B, 3 = C, 5 = E
+          │          
+          │          * Diode
+          └ <class 'lcapy.netlist.Netlist'>
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netlistmixin.py", line 44, in __init__
+    self.netfile_add(filename)
+    │    │           └ 'spice1.cir'
+    │    └ <function NetfileMixin.netfile_add at 0x000001D736740670>
+    └ * SPICE Netlist
+      * Nodes: 2 = B, 3 = C, 5 = E
+      
+      * Diode
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netfile.py", line 142, in netfile_add
+    self._netfile_add(pathname)
+    │    │            └ 'spice1.cir'
+    │    └ <function NetfileMixin._netfile_add at 0x000001D736740700>
+    └ * SPICE Netlist
+      * Nodes: 2 = B, 3 = C, 5 = E
+      
+      * Diode
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netfile.py", line 175, in _netfile_add
+    self._add(line, namespace)
+    │    │    │     └ ''
+    │    │    └ 'D1 2 5 D1_model\n'
+    │    └ <function NetfileMixin._add at 0x000001D736740550>
+    └ * SPICE Netlist
+      * Nodes: 2 = B, 3 = C, 5 = E
+      
+      * Diode
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netfile.py", line 124, in _add
+    cpt = self._parse(string, namespace)
+          │    │      │       └ ''
+          │    │      └ 'D1 2 5 D1_model'
+          │    └ <function NetfileMixin._parse at 0x000001D736740430>
+          └ * SPICE Netlist
+            * Nodes: 2 = B, 3 = C, 5 = E
+            
+            * Diode
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netfile.py", line 86, in _parse
+    cpt = self.parser.parse(string, namespace, self)
+          │    │      │     │       │          └ * SPICE Netlist
+          │    │      │     │       │            * Nodes: 2 = B, 3 = C, 5 = E
+          │    │      │     │       │            
+          │    │      │     │       │            * Diode
+          │    │      │     │       └ ''
+          │    │      │     └ 'D1 2 5 D1_model'
+          │    │      └ <function Parser.parse at 0x000001D7367400D0>
+          │    └ <lcapy.parser.Parser object at 0x000001D738A2BE80>
+          └ * SPICE Netlist
+            * Nodes: 2 = B, 3 = C, 5 = E
+            
+            * Diode
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\parser.py", line 392, in parse
+    nodes, args = rule.process(net, fields, name, namespace, default_value)
+                  │    │       │    │       │     │          └ 'D1'
+                  │    │       │    │       │     └ ''
+                  │    │       │    │       └ 'D1'
+                  │    │       │    └ ['2', '5', 'D1_model']
+                  │    │       └ 'D1 2 5 D1_model'
+                  │    └ <function Rule.process at 0x000001D736707E20>
+                  └ Dname Np Nm
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\parser.py", line 224, in process
+    self.syntax_error('Too many args' + extra, string)
+    │    │                              │      └ 'D1 2 5 D1_model'
+    │    │                              └ ''
+    │    └ <function Rule.syntax_error at 0x000001D736707C70>
+    └ Dname Np Nm
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\parser.py", line 147, in syntax_error
+    raise ValueError('Syntax error: %s when parsing %s\nExpected format: %s' % (
+
+ValueError: Syntax error: Too many args when parsing D1 2 5 D1_model
+Expected format: Dname Np Nm
+2025-08-26 15:56:31.141 | ERROR    | __main__:test_lcapy:21 - Syntax error: Too many args when parsing M1 N1 N1 0 0 NMOS L=1u W=10u
+Expected format: Mname Nd Ng Ns [Value=name]
+Traceback (most recent call last):
+
+  File "C:\Users\sar31\Desktop\current mirror identification\main.py", line 32, in <module>
+    test_lcapy()
+    └ <function test_lcapy at 0x00000217B1734280>
+
+> File "C:\Users\sar31\Desktop\current mirror identification\main.py", line 15, in test_lcapy
+    cct = Circuit("spice1.cir")
+          └ <class 'lcapy.circuit.Circuit'>
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\circuit.py", line 114, in __init__
+    super(Circuit, self).__init__(filename, allow_anon=allow_anon,
+          │        │              │                    └ False
+          │        │              └ 'spice1.cir'
+          │        └ 
+          └ <class 'lcapy.circuit.Circuit'>
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netlist.py", line 46, in __init__
+    super(Netlist, self).__init__(filename, context, allow_anon=allow_anon)
+          │        │              │         │                   └ False
+          │        │              │         └ None
+          │        │              └ 'spice1.cir'
+          │        └ 
+          └ <class 'lcapy.netlist.Netlist'>
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netlistmixin.py", line 44, in __init__
+    self.netfile_add(filename)
+    │    │           └ 'spice1.cir'
+    │    └ <function NetfileMixin.netfile_add at 0x00000217AF49C670>
+    └
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netfile.py", line 142, in netfile_add
+    self._netfile_add(pathname)
+    │    │            └ 'spice1.cir'
+    │    └ <function NetfileMixin._netfile_add at 0x00000217AF49C700>
+    └
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netfile.py", line 175, in _netfile_add
+    self._add(line, namespace)
+    │    │    │     └ ''
+    │    │    └ 'M1 N1 N1 0 0 NMOS L=1u W=10u\n'
+    │    └ <function NetfileMixin._add at 0x00000217AF49C550>
+    └
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netfile.py", line 124, in _add
+    cpt = self._parse(string, namespace)
+          │    │      │       └ ''
+          │    │      └ 'M1 N1 N1 0 0 NMOS L=1u W=10u'
+          │    └ <function NetfileMixin._parse at 0x00000217AF49C430>
+          └
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netfile.py", line 86, in _parse
+    cpt = self.parser.parse(string, namespace, self)
+          │    │      │     │       │          └ 
+          │    │      │     │       └ ''
+          │    │      │     └ 'M1 N1 N1 0 0 NMOS L=1u W=10u'
+          │    │      └ <function Parser.parse at 0x00000217AF49C0D0>
+          │    └ <lcapy.parser.Parser object at 0x00000217B170BD30>
+          └
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\parser.py", line 392, in parse
+    nodes, args = rule.process(net, fields, name, namespace, default_value)
+                  │    │       │    │       │     │          └ 'M1'
+                  │    │       │    │       │     └ ''
+                  │    │       │    │       └ 'M1'
+                  │    │       │    └ ['N1', 'N1', '0', '0', 'NMOS', 'L=1u', 'W=10u']
+                  │    │       └ 'M1 N1 N1 0 0 NMOS L=1u W=10u'
+                  │    └ <function Rule.process at 0x00000217AF467E20>
+                  └ Mname Nd Ng Ns [Value=name]
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\parser.py", line 224, in process
+    self.syntax_error('Too many args' + extra, string)
+    │    │                              │      └ 'M1 N1 N1 0 0 NMOS L=1u W=10u'
+    │    │                              └ ''
+    │    └ <function Rule.syntax_error at 0x00000217AF467C70>
+    └ Mname Nd Ng Ns [Value=name]
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\parser.py", line 147, in syntax_error
+    raise ValueError('Syntax error: %s when parsing %s\nExpected format: %s' % (
+
+ValueError: Syntax error: Too many args when parsing M1 N1 N1 0 0 NMOS L=1u W=10u
+Expected format: Mname Nd Ng Ns [Value=name]
+2025-08-26 15:59:22.706 | ERROR    | __main__:test_lcapy:28 - Syntax error: Too many args when parsing M1 N1 N1 0 0 NMOS L=1u W=10u
+Expected format: Mname Nd Ng Ns [Value=name]
+Traceback (most recent call last):
+
+  File "C:\Users\sar31\Desktop\current mirror identification\main.py", line 39, in <module>
+    test_lcapy()
+    └ <function test_lcapy at 0x000002299F954280>
+
+> File "C:\Users\sar31\Desktop\current mirror identification\main.py", line 16, in test_lcapy
+    cct = Circuit("""
+          └ <class 'lcapy.circuit.Circuit'>
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\circuit.py", line 112, in __init__
+    self.add(filename)
+    │    │   └ '\n                * Simple NMOS mirror\n                M1 N1 N1 0 0 NMOS L=1u W=10u\n                M2 N3 N1 0 0 NMOS L=1u...
+    │    └ <function NetfileMixin.add at 0x000002299D63C4C0>
+    └ * Simple NMOS mirror
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netfile.py", line 103, in add
+    cpt = self._add(string)
+          │    │    └ '\n                * Simple NMOS mirror\n                M1 N1 N1 0 0 NMOS L=1u W=10u\n                M2 N3 N1 0 0 NMOS L=1u...
+          │    └ <function NetfileMixin._add at 0x000002299D63C550>
+          └ * Simple NMOS mirror
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netfile.py", line 121, in _add
+    self._add(line.strip(), namespace)
+    │    │    │    │        └ ''
+    │    │    │    └ <method 'strip' of 'str' objects>
+    │    │    └ '                M1 N1 N1 0 0 NMOS L=1u W=10u'
+    │    └ <function NetfileMixin._add at 0x000002299D63C550>
+    └ * Simple NMOS mirror
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netfile.py", line 124, in _add
+    cpt = self._parse(string, namespace)
+          │    │      │       └ ''
+          │    │      └ 'M1 N1 N1 0 0 NMOS L=1u W=10u'
+          │    └ <function NetfileMixin._parse at 0x000002299D63C430>
+          └ * Simple NMOS mirror
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\netfile.py", line 86, in _parse
+    cpt = self.parser.parse(string, namespace, self)
+          │    │      │     │       │          └ * Simple NMOS mirror
+          │    │      │     │       └ ''
+          │    │      │     └ 'M1 N1 N1 0 0 NMOS L=1u W=10u'
+          │    │      └ <function Parser.parse at 0x000002299D63C0D0>
+          │    └ <lcapy.parser.Parser object at 0x000002299F9AD4B0>
+          └ * Simple NMOS mirror
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\parser.py", line 392, in parse
+    nodes, args = rule.process(net, fields, name, namespace, default_value)
+                  │    │       │    │       │     │          └ 'M1'
+                  │    │       │    │       │     └ ''
+                  │    │       │    │       └ 'M1'
+                  │    │       │    └ ['N1', 'N1', '0', '0', 'NMOS', 'L=1u', 'W=10u']
+                  │    │       └ 'M1 N1 N1 0 0 NMOS L=1u W=10u'
+                  │    └ <function Rule.process at 0x000002299D60BE20>
+                  └ Mname Nd Ng Ns [Value=name]
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\parser.py", line 224, in process
+    self.syntax_error('Too many args' + extra, string)
+    │    │                              │      └ 'M1 N1 N1 0 0 NMOS L=1u W=10u'
+    │    │                              └ ''
+    │    └ <function Rule.syntax_error at 0x000002299D60BC70>
+    └ Mname Nd Ng Ns [Value=name]
+
+  File "C:\Users\sar31\Desktop\current mirror identification\.venv\lib\site-packages\lcapy\parser.py", line 147, in syntax_error
+    raise ValueError('Syntax error: %s when parsing %s\nExpected format: %s' % (
+
+ValueError: Syntax error: Too many args when parsing M1 N1 N1 0 0 NMOS L=1u W=10u
+Expected format: Mname Nd Ng Ns [Value=name]
+2025-08-26 18:23:06.556 | INFO     | __main__:test_pyspice:26 - odict_values([Mosfet M2, Resistor R1, VoltageSource VDD])
+2025-08-26 18:27:01.192 | INFO     | __main__:test_pyspice:26 - odict_values([VoltageSource VCC, CurrentSource IREF, BipolarJunctionTransistor Q1, BipolarJunctionTransistor Q2, BipolarJunctionTransistor Q3, VoltageSource VGROUND])
+2025-08-26 18:28:55.763 | INFO     | __main__:test_pyspice:23 - odict_values([VoltageSource VCC, CurrentSource IREF, BipolarJunctionTransistor Q1, BipolarJunctionTransistor Q2, BipolarJunctionTransistor Q3, VoltageSource VGROUND])
+2025-08-26 18:33:56.599 | INFO     | __main__:test_pyspice:23 - odict_values([VoltageSource VDD, CurrentSource IREF, Mosfet M1, Mosfet M2, Resistor RLOAD])
+2025-08-26 18:41:36.024 | INFO     | __main__:test_pyspice:29 - {'elements': odict_values([VoltageSource VDD, CurrentSource IREF, Mosfet M1, Mosfet M2, Resistor RLOAD]), 'name': dict_keys(['0', 'VDD', 'VREF', 'VOUT']), 'nodes': dict_values([Node 0, Node VDD, Node VREF, Node VOUT]), 'model': dict_keys([])}
+2025-08-26 18:44:15.928 | INFO     | __main__:test_pyspice:29 - {'elements': odict_values([VoltageSource VDD, CurrentSource IREF, Mosfet M1, Mosfet M2, Resistor RLOAD]), 'name': dict_keys(['0', 'VDD', 'VREF', 'VOUT']), 'nodes': dict_values([Node 0, Node VDD, Node VREF, Node VOUT]), 'model': dict_keys([])}
+2025-08-26 19:00:40.715 | INFO     | __main__:test_pyspice:29 - {'elements': odict_values([VoltageSource VDD, CurrentSource IREF, Mosfet M1, Mosfet M2, Resistor RLOAD]), 'name': dict_keys(['0', 'VDD', 'VREF', 'VOUT']), 'nodes': dict_values([Node 0, Node VDD, Node VREF, Node VOUT]), 'model': dict_keys([])}
+2025-08-26 19:01:40.966 | INFO     | __main__:test_pyspice:29 - {'elements': odict_values([VoltageSource VDD, CurrentSource IREF, Mosfet M1, Mosfet M2, Resistor RLOAD]), 'name': dict_keys(['0', 'VDD', 'VREF', 'VOUT']), 'nodes': dict_values([Node 0, Node VDD, Node VREF, Node VOUT]), 'model': dict_keys([])}
+2025-08-26 19:03:26.990 | INFO     | __main__:test_pyspice:30 - {'elements': odict_values([VoltageSource VDD, CurrentSource IREF, Mosfet M1, Mosfet M2, Resistor RLOAD]), 'element_names': odict_keys(['VDD', 'IREF', 'M1', 'M2', 'RLOAD']), 'name': dict_keys(['0', 'VDD', 'VREF', 'VOUT']), 'nodes': dict_values([Node 0, Node VDD, Node VREF, Node VOUT]), 'model': dict_keys([])}
+2025-08-26 23:39:28.474 | INFO     | __main__:test_pyspice:77 - Current Mirror: M1 diode, M2 mirror
+2025-08-26 23:52:28.176 | INFO     | __main__:test_pyspice:77 - Current Mirror: M1 diode, M2 mirror
+2025-08-26 23:53:03.788 | INFO     | __main__:test_pyspice:76 - Current Mirror: M1 diode, M2 mirror
+2025-08-26 23:53:03.788 | INFO     | __main__:test_pyspice:76 - Current Mirror: M3 diode, M4 mirror
+2025-08-26 23:53:03.795 | INFO     | __main__:test_pyspice:76 - Current Mirror: M3 diode, M5 mirror

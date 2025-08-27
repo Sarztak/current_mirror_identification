@@ -1,0 +1,23 @@
+* Basic NMOS Current Mirror
+* Simple 1:1 current mirror with reference and output branch
+* Input current is mirrored to output with same magnitude
+
+.title Basic NMOS Current Mirror
+
+* Supply Voltage
+VDD VDD 0 DC 3.3V
+
+* Reference Current Source (sets mirror current)
+IREF VDD VREF DC 10uA
+
+* NMOS Transistors - Matched pair
+* M1 is diode-connected (gate tied to drain) - Reference
+* M2 mirrors the current - Output
+M1 VREF VREF 0 0 NMOS_MODEL W=10u L=1u m=1
+M2 VOUT VREF 0 0 NMOS_MODEL W=10u L=1u m=1
+
+* Load Resistor (to demonstrate current flow)
+RLOAD VDD VOUT 10K
+
+
+.end

@@ -1,0 +1,23 @@
+* Basic PMOS Current Mirror
+* Simple 1:1 current mirror with reference and output branch
+* Input current is mirrored to output with same magnitude
+
+.title Basic PMOS Current Mirror
+
+* Supply Voltage
+VDD VDD 0 DC 3.3V
+
+* Reference Current Source (sets mirror current)
+IREF VDD VREF DC 10uA
+
+* PMOS Transistors - Matched pair
+* M1 is diode-connected (gate tied to drain) - Reference
+* M2 mirrors the current - Output
+M1 VREF VREF VDD VDD PMOS_MODEL W=10u L=1u m=1
+M2 VOUT VREF VDD VDD PMOS_MODEL W=10u L=1u m=1
+
+* Load Resistor (to demonstrate current flow)
+RLOAD VOUT 0 10K
+
+
+.end
