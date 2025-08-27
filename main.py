@@ -69,7 +69,7 @@ def test_pyspice():
             for node in node_conn[gate_node]: # check for a connected mos
                 if mirror_mos:=re.findall("(\w+).gate", node): # check for mirror mos gate
                     m2 = mirror_mos[0]
-                    if m2 != m1: # same mos
+                    if m2 != m1:
                         l1 = param.l
                         l2 = mos[m2].l
                         if round(abs(l1 - l2) / min(l1, l2), 2) < 0.001:
