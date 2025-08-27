@@ -42,7 +42,8 @@ def plot_graph(G):
 def test_pyspice():
     parser = SpiceParser("nmos_current_mirror.cir") #parse the netlist
     circuit = parser.build_circuit() # build the circuit
-    
+    mos_device = [] # store the name of MOS transistors    
+    mos_type = ["NMOS_MODEL", "PMOS_MODEL"]
     # pattern to extract device, net, and node                 
     pattern = re.compile("Pin (\w+) of (\w+) on node (\w+)") 
     
@@ -54,22 +55,14 @@ def test_pyspice():
         cktg.add_node(("net", net_name))
 
     for element in circuit.elements:
+        if hasattr(element, "model") and element.model in mos_type:
+            mos_device.append(element.name)
+    
         for pin in element.pins:
             terminal, device, net = re.findall(pattern, str(pin))[0]
             cktg.add_node(("device", device))
             cktg.add_edge(("device", device), ("net", net), terminal=terminal)
-    
-    # for m1, param in mos.items():
-    #     if param.drain == param.gate: # diode connected mos
-    #         gate_node = param.gate # get the node connected to gate 
-    #         for node in node_conn[gate_node]: # check for a connected mos
-    #             if mirror_mos:=re.findall("(\w+).gate", node): # check for mirror mos gate
-    #                 m2 = mirror_mos[0]
-    #                 if m2 != m1:
-    #                     l1 = param.l
-    #                     l2 = mos[m2].l
-    #                     if round(abs(l1 - l2) / min(l1, l2), 2) < 0.001:
-    #                         logger.info(f"Current Mirror: {m1} diode, {m2} mirror") 
+
 
     breakpoint()    
     
