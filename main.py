@@ -73,27 +73,34 @@ def netlist_to_multigraph(netlist):
     
     return cktg
 
-def match_subgraph(graph, subgraph):
+def remove_bulk(G: nx.MultiGraph) -> nx.MultiGraph:
+    H = G.copy()
+    bulk_edges = [(u, v, k) for u, v, k, d in G.edges(keys=True, data=True) if d.get("terminal") == "bulk"]
+    H.remove_edges_from(bulk_edges)
+    return H
+
+
+def remove_bulk(G: nx.MultiGraph) -> nx.MultiGraph:
+    H = G.copy()
+    bulk_edges = [(u, v, k) for u, v, k, d in G.edges(keys=True, data=True) if d.get("terminal") == "bulk"]
+    H.remove_edges_from(bulk_edges)
+    return H
+
+def match_subgraph(graph, subgraph, no_bulk=True):
+
+    if no_bulk:
+        graph = remove_bulk(graph)
+        subgraph = remove_bulk(subgraph)
 
     # match node type
     def node_match(n1, n2):
-        # print(n1, n2)
-        # breakpoint()
         return n1.get("type") == n2.get("type")
     
     def edge_match(e1, e2):
         c1 = Counter(d.get('terminal') for d in e1.values())
         c2 = Counter(d.get('terminal') for d in e2.values())
-
-        # Remove the bulk since it is not important in topology matching
-        c1.pop("bulk", None) 
-        c2.pop("bulk", None)
-        
-        # print(c1, c2)
-        # breakpoint()
         return  c1 == c2
-
-    breakpoint()
+    
     matcher = MultiGraphMatcher(
         graph,
         subgraph,
@@ -101,7 +108,6 @@ def match_subgraph(graph, subgraph):
         edge_match=edge_match
     )
     
-    breakpoint()
     for match in matcher.subgraph_isomorphisms_iter():
         print(match)
 
