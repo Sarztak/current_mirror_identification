@@ -11,12 +11,12 @@ VDD VDD 0 DC 3.3V
 IREF VDD N1 DC 50uA
 
 * Reference Branch - Basic Current Mirror
-M1 N3 N3 0 0 NMOS_MODEL W=10u L=2u m=1    ; Reference diode-connected
-M2 N4 N3 0 0 NMOS_MODEL W=10u L=2u m=1    ; Mirror transistor
+M1 N3 N3 0 0 NMOS W=10u L=2u m=1    ; Reference diode-connected
+M2 N4 N3 0 0 NMOS W=10u L=2u m=1    ; Mirror transistor
 
 * Cascode Transistors
-M3 N1 N1 N3 N3 NMOS_MODEL W=10u L=1u m=1   ; Reference cascode (diode-connected)
-M4 N2 N1 N4 N4 NMOS_MODEL W=10u L=1u m=1   ; Output cascode bottom
+M3 N1 N1 N3 N3 NMOS W=10u L=1u m=1   ; Reference cascode (diode-connected)
+M4 N2 N1 N4 N4 NMOS W=10u L=1u m=1   ; Output cascode bottom
 
 
 * Bias for cascode gates (N2 node)

@@ -13,8 +13,8 @@ IREF VDD VREF DC 10uA
 * NMOS Transistors - Matched pair
 * M1 is diode-connected (gate tied to drain) - Reference
 * M2 mirrors the current - Output
-M1 VREF VREF 0 0 NMOS_MODEL W=10u L=1u m=1
-M2 VOUT VREF 0 0 NMOS_MODEL W=10u L=1u m=1
+M1 VREF VREF 0 0 NMOS W=10u L=1u m=1
+M2 VOUT VREF 0 0 NMOS W=10u L=1u m=1
 
 * Load Resistor (to demonstrate current flow)
 RLOAD VDD VOUT 10K

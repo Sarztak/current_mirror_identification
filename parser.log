@@ -339,3 +339,36 @@ Expected format: Mname Nd Ng Ns [Value=name]
 2025-08-26 23:53:03.788 | INFO     | __main__:test_pyspice:76 - Current Mirror: M1 diode, M2 mirror
 2025-08-26 23:53:03.788 | INFO     | __main__:test_pyspice:76 - Current Mirror: M3 diode, M4 mirror
 2025-08-26 23:53:03.795 | INFO     | __main__:test_pyspice:76 - Current Mirror: M3 diode, M5 mirror
+2025-08-28 16:19:42.681 | ERROR    | __main__:netlist_to_multigraph:101 - not enough values to unpack (expected 2, got 1)
+Traceback (most recent call last):
+
+  File "C:\Users\sar31\Desktop\current mirror identification\main.py", line 158, in <module>
+    graph = netlist_to_multigraph(args.netlist)
+            │                     │    └ '.\\test_netlist\\326.cir'
+            │                     └ Namespace(netlist='.\\test_netlist\\326.cir', mirror_type='nmos_cascode')
+            └ <function netlist_to_multigraph at 0x000002443A086950>
+
+> File "C:\Users\sar31\Desktop\current mirror identification\main.py", line 96, in netlist_to_multigraph
+    l_mag, l_scale = re.findall("\d+", element.l)
+                     │  │              └ Mosfet M1
+                     │  └ <function findall at 0x00000244266F5D80>
+                     └ <module 're' from 'C:\\Users\\sar31\\AppData\\Roaming\\uv\\python\\cpython-3.10.3-windows-x86_64-none\\lib\\re.py'>
+
+ValueError: not enough values to unpack (expected 2, got 1)
+2025-08-28 16:23:07.416 | ERROR    | __main__:netlist_to_multigraph:102 - not enough values to unpack (expected 2, got 1)
+Traceback (most recent call last):
+
+  File "C:\Users\sar31\Desktop\current mirror identification\main.py", line 159, in <module>
+    graph = netlist_to_multigraph(args.netlist)
+            │                     │    └ '.\\test_netlist\\326.cir'
+            │                     └ Namespace(netlist='.\\test_netlist\\326.cir', mirror_type='nmos_cascode')
+            └ <function netlist_to_multigraph at 0x000001AE40E269E0>
+
+> File "C:\Users\sar31\Desktop\current mirror identification\main.py", line 97, in netlist_to_multigraph
+    l_mag, l_scale = re.findall(pattern, L)
+                     │  │       │        └ '1u'
+                     │  │       └ re.compile('(\\d+)(\\w+)')
+                     │  └ <function findall at 0x000001AE2D459D80>
+                     └ <module 're' from 'C:\\Users\\sar31\\AppData\\Roaming\\uv\\python\\cpython-3.10.3-windows-x86_64-none\\lib\\re.py'>
+
+ValueError: not enough values to unpack (expected 2, got 1)
