@@ -1,6 +1,6 @@
 * Cascode NMOS Current Mirror
-* Reference side: M1-M2 (basic mirror), M3 (cascode)  
-* Output side: M4-M5 (cascoded output)
+* Reference side: M1-M2 (basic mirror)  
+* Output side: M3-M4 (cascoded output)
 
 .title Cascode NMOS Current Mirror
 
@@ -8,22 +8,19 @@
 VDD VDD 0 DC 3.3V
 
 * Reference Current Source
-IREF N1 0 DC 50uA
+IREF VDD N1 DC 50uA
 
 * Reference Branch - Basic Current Mirror
-M1 N1 N1 0 0 NMOS_MODEL W=10u L=2u m=1    ; Reference diode-connected
-M2 N4 N1 0 0 NMOS_MODEL W=10u L=2u m=1    ; Mirror transistor
+M1 N3 N3 0 0 NMOS_MODEL W=10u L=2u m=1    ; Reference diode-connected
+M2 N4 N3 0 0 NMOS_MODEL W=10u L=2u m=1    ; Mirror transistor
 
 * Cascode Transistors
-M3 N2 N2 N1 0 NMOS_MODEL W=10u L=1u m=1   ; Reference cascode (diode-connected)
-M4 N3 N2 N4 0 NMOS_MODEL W=10u L=1u m=1   ; Output cascode bottom
-M5 N5 N2 N3 0 NMOS_MODEL W=10u L=1u m=1   ; Output cascode top
+M3 N1 N1 N3 N3 NMOS_MODEL W=10u L=1u m=1   ; Reference cascode (diode-connected)
+M4 N2 N1 N4 N4 NMOS_MODEL W=10u L=1u m=1   ; Output cascode bottom
+
 
 * Bias for cascode gates (N2 node)
 * This creates the proper bias voltage for the cascode transistors
-RBIAS N2 N1 1MEG
+RBIAS VDD N2 1MEG
 
-* Loads to demonstrate current flow
-RLOAD1 VDD N2 20K    ; Load for reference branch
-RLOAD2 VDD N5 20K    ; Load for output branch
 .end

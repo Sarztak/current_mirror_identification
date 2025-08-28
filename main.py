@@ -2,12 +2,15 @@ from PySpice.Spice.Parser import SpiceParser
 import argparse
 from rich.traceback import install
 from loguru import logger
-from collections import defaultdict
+from collections import defaultdict, Counter
 import re
 import itertools as it
 from dataclasses import dataclass
 import networkx as nx
+from networkx.algorithms.isomorphism import MultiGraphMatcher
 import matplotlib.pyplot as plt
+from mirror_subgraph import *
+# from subgraphmatcher import SubsetMultiGraphMatcher
 
 install()
 logger.add("parser.log")
@@ -37,13 +40,17 @@ def plot_graph(G):
         edge_labels=edge_labels, 
         connectionstyle=connectionstyle
     )
+    
     plt.show()
 
-def test_pyspice():
-    parser = SpiceParser("nmos_current_mirror.cir") #parse the netlist
-    circuit = parser.build_circuit() # build the circuit
-    mos_device = [] # store the name of MOS transistors    
-    mos_type = ["NMOS_MODEL", "PMOS_MODEL"]
+
+
+
+def netlist_to_multigraph(netlist):
+    parser = SpiceParser(netlist) #parse the netlist
+    circuit = parser.build_circuit() # build the circuit    
+    mos_type = ["NMOS_MODEL", "PMOS_MODEL"] # type of MOS Models, hardcode to match the netlist
+    
     # pattern to extract device, net, and node                 
     pattern = re.compile("Pin (\w+) of (\w+) on node (\w+)") 
     
@@ -52,32 +59,75 @@ def test_pyspice():
     cktg = nx.MultiGraph() 
     
     for net_name in circuit.node_names:
-        cktg.add_node(("net", net_name))
+        cktg.add_node(("net", net_name), type="net")
 
     for element in circuit.elements:
-        if hasattr(element, "model") and element.model in mos_type:
-            mos_device.append(element.name)
-    
+        
         for pin in element.pins:
             terminal, device, net = re.findall(pattern, str(pin))[0]
-            cktg.add_node(("device", device))
-            cktg.add_edge(("device", device), ("net", net), terminal=terminal)
-
-
-    breakpoint()    
-    
-
-
             
+            node_type = "mosfet" if getattr(element, "model", None) \
+                                            in mos_type else "device"
+            cktg.add_node(("device", device), type=node_type)
+            cktg.add_edge(("device", device), ("net", net), terminal=terminal)    
+    
+    return cktg
+
+def match_subgraph(graph, subgraph):
+
+    # match node type
+    def node_match(n1, n2):
+        # print(n1, n2)
+        # breakpoint()
+        return n1.get("type") == n2.get("type")
+    
+    def edge_match(e1, e2):
+        c1 = Counter(d.get('terminal') for d in e1.values())
+        c2 = Counter(d.get('terminal') for d in e2.values())
+
+        # Remove the bulk since it is not important in topology matching
+        c1.pop("bulk", None) 
+        c2.pop("bulk", None)
+        
+        # print(c1, c2)
+        # breakpoint()
+        return  c1 == c2
+
+    breakpoint()
+    matcher = MultiGraphMatcher(
+        graph,
+        subgraph,
+        node_match=node_match,
+        edge_match=edge_match
+    )
+    
+    breakpoint()
+    for match in matcher.subgraph_isomorphisms_iter():
+        print(match)
+
 def main():
     ...
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("lib")
+    parser.add_argument("netlist")
+    parser.add_argument("mirror_type")
     args = parser.parse_args()
-    match args.lib:
-        case "pyspice":
-            test_pyspice()
+    graph = netlist_to_multigraph(args.netlist)
+    
+    match args.mirror_type:
+        case "nmos_current_mirror":
+            subgraph = nmos_current_mirror_subgraph()
+        case "pmos_current_mirror":
+            subgraph = pmos_current_mirror_subgraph()
+        case "nmos_cascode":
+            subgraph = cascode_nmos_mirror_subgraph()
         case _:
-            print("Provide among [pyspice]")
+            subgraph = None
+            print("Please provide type of current mirror")
+
+    if subgraph:
+        match_subgraph(graph, subgraph)
+            
+
+        

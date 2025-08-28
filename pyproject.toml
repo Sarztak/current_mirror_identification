@@ -13,6 +13,7 @@ dependencies = [
     "numpy>=2.2.6",
     "pyspice>=1.5",
     "rich>=14.1.0",
+    "ruff>=0.12.10",
     "scipy>=1.15.3",
     "spicelib>=1.4.5",
     "sympy>=1.14.0",
