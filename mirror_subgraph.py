@@ -16,7 +16,7 @@ def cascode_nmos_mirror_subgraph():
 
     # Devices
     for m in ["M1", "M2", "M3", "M4"]:
-        sg.add_node(('device', m), node_type="mosfet")
+        sg.add_node(('device', m), node_type="mosfet", name=m)
 
     # Nets
     for n in ["N1", "N2", "N3", "N4", "N5"]:
@@ -65,7 +65,7 @@ def nmos_current_mirror_subgraph():
     # Devices
     devices = ["M1", "M2"] 
     for m in devices:
-        sg.add_node(('device', m), node_type="mosfet")
+        sg.add_node(('device', m), node_type="mosfet", name=m)
 
     # Nets
     nets = [
@@ -105,7 +105,7 @@ def pmos_current_mirror_subgraph():
 
     # Devices
     for m in ["M1", "M2"]:
-        sg.add_node(('device', m), node_type="mosfet")
+        sg.add_node(('device', m), node_type="mosfet", name=m)
 
     # Nets
     nets = [
@@ -254,4 +254,46 @@ def wilson_nmos_mirror_subgraph():
     _add(sg,'N1','M1','gate'); _add(sg,'N1','M1','drain'); _add(sg,'N5','M1','source')
     _add(sg,'N3','M2','gate'); _add(sg,'N4','M2','drain'); _add(sg,'N5','M2','source')
     _add(sg,'N2','M3','gate'); _add(sg,'N3','M3','drain'); _add(sg,'N1','M3','source')
+    return sg
+
+def cascode_lv_subgraph():
+    """
+    Subgraph template for the cascode NMOS mirror (from schematic):
+
+      M1: D=G=N3, S=N5
+      M2: G=N3, D=N4, S=N5
+      M3: D=N1, G=N1, S=N3   (cascode left)
+      M4: D=N2, G=N1, S=N4   (cascode right)
+
+    Nets: N1 (bias), N2 (output), N3 (ref), N4 (mirror node), N5 (common source)
+    """
+    sg = nx.MultiGraph()
+
+    # Devices
+    for m in ["M1", "M2", "M3", "M4"]:
+        sg.add_node(("device", m), node_type="mosfet", name=m)
+
+    # Nets
+    for n in ["N1", "N2", "N3", "N4", "N5"]:
+        sg.add_node(("net", n), node_type="net")
+
+    _add(sg, 'N3', 'M1', 'drain')
+    _add(sg, 'N1', 'M1', 'gate')
+    _add(sg, 'N5', 'M1', 'source')
+
+    # M2: mirror branch
+    _add(sg, 'N4', 'M2', 'drain')
+    _add(sg, 'N1', 'M2', 'gate')
+    _add(sg, 'N5', 'M2', 'source')
+
+    # M3: cascode above M1
+    _add(sg, 'N1', 'M3', 'drain')
+    _add(sg, 'N1', 'M3', 'gate')
+    _add(sg, 'N3', 'M3', 'source')
+
+    # M4: cascode above M2
+    _add(sg, 'N2', 'M4', 'drain')
+    _add(sg, 'N1', 'M4', 'gate')
+    _add(sg, 'N4', 'M4', 'source')
+
     return sg

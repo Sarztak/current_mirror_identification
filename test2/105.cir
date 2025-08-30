@@ -1,0 +1,18 @@
+* DIDO-Amplifier
+.title DIDO-Amplifier
+
+M1 VOUT+ net7 net4 net4 PMOS W=10u L=2u m=1
+M2 VOUT- net6 net3 net3 PMOS W=10u L=2u m=1
+M3 net4 V2 VDD VDD PMOS W=10u L=2u m=1
+M4 net3 V2 VDD VDD PMOS W=10u L=2u m=1
+M5 net1 VIN+ net5 net5 PMOS W=10u L=2u m=1
+M6 net2 VIN- net5 net5 PMOS W=10u L=2u m=1
+M7 net5 V1 VDD VDD PMOS W=10u L=2u m=1
+M8 net2 VCMFB GND GND NMOS W=10u L=2u m=1
+M9 net1 VCMFB GND GND NMOS W=10u L=2u m=1
+M10 VOUT+ net9 net2 net2 NMOS W=10u L=2u m=1
+M11 VOUT- net8 net1 net1 NMOS W=10u L=2u m=1
+* Unsupported component: Dido_amp
+* Unsupported component: Dido_amp
+
+.end

@@ -1,0 +1,14 @@
+* Bandgap
+.title Bandgap
+
+M1 Va net1 VDD VDD PMOS W=10u L=2u m=1
+M2 Vb net1 VDD VDD PMOS W=10u L=2u m=1
+* Unsupported component: Diso_amp
+R1 Vb GND 10K
+R2 Vb net2 10K
+R3 Va GND 10K
+D1 net2 GND DIODE
+D2 Va GND DIODE
+V1 net4 Vb DC 0V
+
+.end

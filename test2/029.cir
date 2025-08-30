@@ -1,0 +1,34 @@
+* Bandgap
+.title Bandgap
+
+M1 net9 net2 vdd! vdd! PMOS W=10u L=2u m=1
+M2 Vref net4 net9 net9 PMOS W=10u L=2u m=1
+M3 net2 net4 net8 net8 PMOS W=10u L=2u m=1
+M4 net8 net2 vdd! vdd! PMOS W=10u L=2u m=1
+M5 net7 net2 vdd! vdd! PMOS W=10u L=2u m=1
+M6 net1 net4 net7 net7 PMOS W=10u L=2u m=1
+M7 net18 net2 vdd! vdd! PMOS W=10u L=2u m=1
+M8 net17 net4 net18 net18 PMOS W=10u L=2u m=1
+M9 net4 net4 vdd! vdd! PMOS W=10u L=2u m=1
+M10 net13 net4 net16 net16 PMOS W=10u L=2u m=1
+M11 net16 net2 vdd! vdd! PMOS W=10u L=2u m=1
+M12 net15 GND net14 net14 PMOS W=10u L=2u m=1
+M13 net14 GND vdd! vdd! PMOS W=10u L=2u m=1
+M14 net10 net1 net11 net11 NMOS W=10u L=2u m=1
+M15 net2 net13 net10 net10 NMOS W=10u L=2u m=1
+M16 net6 net1 net5 net5 NMOS W=10u L=2u m=1
+M17 net1 net13 net6 net6 NMOS W=10u L=2u m=1
+M18 net17 net17 GND GND NMOS W=10u L=2u m=1
+M19 net4 net17 GND GND NMOS W=10u L=2u m=1
+M20 net13 net13 net20 net20 NMOS W=10u L=2u m=1
+M21 net15 net1 GND GND NMOS W=10u L=2u m=1
+M22 net4 net15 GND GND NMOS W=10u L=2u m=1
+M23 net2 net15 GND GND NMOS W=10u L=2u m=1
+R1 net11 net12 10K
+R2 Vref net3 10K
+Q1 GND GND net20 PNP
+Q2 GND GND net5 PNP
+Q3 GND GND net12 PNP
+Q4 GND GND net3 PNP
+
+.end

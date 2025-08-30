@@ -1,0 +1,26 @@
+* DISO Amplifier Circuit
+* Differential Input, Single Output Amplifier
+
+.title DISO Amplifier
+
+* Supply Voltage
+VDD VDD 0 DC 3.3V
+
+* Bias Resistor
+R1 VDD net3 10K
+
+* NMOS Transistors
+M1 net8 net3 net1 0 NMOS W=10u L=2u m=1
+M2 net6 GND net5 0 NMOS W=10u L=2u m=1  
+M3 net4 net9 net5 0 NMOS W=10u L=2u m=1
+M4 net7 net3 net1 0 NMOS W=10u L=2u m=1
+M5 net5 net3 net1 0 NMOS W=10u L=2u m=1
+M6 net3 net3 net1 0 NMOS W=10u L=2u m=1
+M7 VDD net7 net8 0 NMOS W=10u L=2u m=1
+
+* PMOS Transistors  
+M8 VDD net6 net7 VDD PMOS W=10u L=2u m=1
+M9 net4 net4 VDD VDD PMOS W=10u L=2u m=1
+M10 net6 net4 VDD VDD PMOS W=10u L=2u m=1
+
+.end

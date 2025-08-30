@@ -1,0 +1,10 @@
+* SISO-Amplifier
+.title SISO-Amplifier
+
+* Unsupported component: Diso_amp
+M1 net2 net5 GND GND NMOS W=10u L=2u m=1
+M2 net4 net3 net2 net2 NMOS W=10u L=2u m=1
+V1 net1 GND DC 0V
+R1 VDD net4 10K
+
+.end

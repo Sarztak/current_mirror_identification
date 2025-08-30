@@ -1,0 +1,12 @@
+* DIDO-Amplifier
+.title DIDO-Amplifier
+
+C1 GND Vout- 1pF
+C2 GND Vout+ 1pF
+C3 net1 Vout+ 1pF
+C4 net2 Vout- 1pF
+C5 net2 Vin+ 1pF
+C6 net1 Vin- 1pF
+* Unsupported component: Dido_amp
+
+.end

@@ -1,0 +1,22 @@
+.title Cascode NMOS Current Mirror
+
+* Supply Voltage
+VDD VDD 0 DC 3.3V
+
+* Reference Current Source
+IREF VDD N1 DC 50uA
+
+
+M1 N1 N1 0 0 NMOS W=10u L=1u m=1   
+M3 VDD N3 N4 N4 NMOS W=10u L=1u m=1   
+
+* Output Branch - Cascode Mirror  
+M2 N4 N1 0 0 NMOS W=10u L=1u m=1    
+M4 N3 N3 N5 N5 NMOS W=10u L=1u m=1  
+
+* Additional Current Source Transistor
+M5 N5 N3 0 0 NMOS W=10u L=1u m=1  
+
+RBIAS VDD N3 1K
+
+.end

@@ -1,0 +1,22 @@
+* Cascode NMOS Current Mirror
+* Node map:
+*  N1 = cascode bias (gates of M1,M2,M3,M4 tied here)
+*  N2 = output (drain of M4)
+*  N3 = drain of M1 / source of M3
+*  N4 = drain of M2 / source of M4
+*  N5 = bottom rail (sources of M1 and M2)
+
+.title Cascode_NMOS_Mirror
+
+VDD VDD 0 DC 3.3V
+Rk VDD NB 100k
+Ib VDD N1 DC 10uA
+
+* NMOS devices (D G S B)
+Mk NB N1 N5 N5 NMOS W=10u L=1u m=1
+M1 N3 N1 N5 N5 NMOS W=10u L=1u m=1    ; reference device
+M2 N4 N1 N5 N5 NMOS W=10u L=1u m=1    ; mirror device
+M3 N1 N1 N3 N5 NMOS W=10u L=1u m=1    ; cascode above M1
+M4 N2 N1 N4 N5 NMOS W=10u L=1u m=1    ; cascode above M2
+
+.end

@@ -1,0 +1,11 @@
+* LDO
+.title LDO
+
+* Unsupported component: Diso_amp
+R1 net2 GND 10K
+R2 Vout net2 10K
+M1 Vout net1 VDD VDD PMOS W=10u L=2u m=1
+C1 Vout GND 1pF
+I1 Vout GND DC 0A
+
+.end

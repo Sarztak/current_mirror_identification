@@ -1,17 +1,17 @@
+from networkx.algorithms.isomorphism import MultiGraphMatcher
 from PySpice.Spice.Parser import SpiceParser
-import argparse
+from itertools import combinations
+from collections import Counter
+from mirror_subgraph import *
+import matplotlib.pyplot as plt
+from dataclasses import dataclass
 from rich.traceback import install
 from loguru import logger
-from collections import Counter
-from itertools import combinations
-import re
 import itertools as it
-import networkx as nx
-from networkx.algorithms.isomorphism import MultiGraphMatcher
-import matplotlib.pyplot as plt
-from mirror_subgraph import *
-from dataclasses import dataclass
 from pprint import pp
+import networkx as nx
+import argparse
+import re
 
 @dataclass
 class MOSFET:
@@ -69,6 +69,8 @@ def netlist_to_multigraph(netlist):
         cktg.add_node(("net", net_name), node_type="net")
 
     def set_mag_scale(m, s):
+        if type(m) == str:
+            m = float(m)
         match s:
             case "m":
                 s = 1e-3
@@ -98,7 +100,7 @@ def netlist_to_multigraph(netlist):
                     try:
                         # For eg. 1u -> magnitude & scale
                         # output [('1', 'u')] 
-                        mag_scale_pattern = re.compile("(\d+)(\w+)") 
+                        mag_scale_pattern = re.compile("([.\d]+)(\w)") 
                         l_mag, l_scale = re.findall(mag_scale_pattern, L)[0] 
                         w_mag, w_scale = re.findall(mag_scale_pattern, W)[0]
                         L = set_mag_scale(l_mag, l_scale)
@@ -106,19 +108,13 @@ def netlist_to_multigraph(netlist):
                     except Exception as e:
                         logger.exception(e)
 
-                attr = dict(node_type="mosfet", L=L, W=W, model=element.model)
+                attr = dict(node_type="mosfet", L=L, W=W, model=element.model, name=device)
             else:
                 attr = dict(node_type="device")
             cktg.add_node(("device", device), **attr)
             cktg.add_edge(("device", device), ("net", net), terminal=terminal)    
     
     return cktg
-
-def remove_bulk(G: nx.MultiGraph) -> nx.MultiGraph:
-    H = G.copy()
-    bulk_edges = [(u, v, k) for u, v, k, d in G.edges(keys=True, data=True) if d.get("terminal") == "bulk"]
-    H.remove_edges_from(bulk_edges)
-    return H
 
 
 def remove_bulk(G: nx.MultiGraph) -> nx.MultiGraph:
@@ -133,18 +129,25 @@ def check_len_match(L1, L2, len_mismatch_tol=1e-4):
     return L1 > 0 and L2 > 0 and \
                 (abs(L1 - L2) / min(L1, L2)) < len_mismatch_tol
 
-def match_subgraph(graph, subgraph, no_bulk=True):
+def match_subgraph(graph, subgraph, no_bulk=True, print_node_match=False):
     if no_bulk:
         graph = remove_bulk(graph)
         subgraph = remove_bulk(subgraph)
+    
+    # breakpoint() 
 
     def node_match(n1, n2):
         """match node type""" 
-        return n1.get("node_type") == n2.get("node_type")
+        match = n1.get("node_type") == n2.get("node_type")
+        if match:
+            print(f'Matched: {n1.get("name")}, {n2.get("name")}')
+            # breakpoint()
+        return match
         
     def edge_match(e1, e2):
         c1 = Counter(d.get('terminal') for d in e1.values())
         c2 = Counter(d.get('terminal') for d in e2.values())
+        print(c1, c2)
         return  c1 == c2
     
     matcher = MultiGraphMatcher(
@@ -156,6 +159,9 @@ def match_subgraph(graph, subgraph, no_bulk=True):
     
     matched_subckt_nodes = []
     for match in matcher.subgraph_isomorphisms_iter():
+        breakpoint()
+        if print_node_match:
+            print(match)
         G_nodes = list(match.keys())
         G_mos_nodes = []
         for n_label, n_attr in graph.nodes(data=True):
@@ -193,12 +199,16 @@ if __name__ == "__main__":
             subgraph = pmos_current_mirror_subgraph()
         case "nmos_cascode":
             subgraph = cascode_nmos_mirror_subgraph()
+        case "nmos_cascode_a":
+            subgraph = cascode_variant_a_subgraph()
+        case "nmos_cascode_lv":
+            subgraph = cascode_lv_subgraph()
         case _:
             subgraph = None
             print("Please provide type of current mirror")
 
     if subgraph:
-        matched_subckt_nodes = (match_subgraph(graph, subgraph))
-        pp(matched_subckt_nodes)
+        matched_subckt_nodes = (match_subgraph(graph, subgraph, print_node_match=True))
+        # pp(matched_subckt_nodes)
 
         

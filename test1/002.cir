@@ -1,0 +1,25 @@
+* Current mirror with scaling branch
+
+* Input reference current source
+IREF VDD REF DC 10uA
+IREF1 VDD REF1 DC 5uA
+
+* NMOS Transistors
+* M1a and M1b: bottom devices, sources at 0
+M1a N1 REF 0 0 NMOS W=10u L=1u
+M1b N2 REF 0 0 NMOS W=10u L=1u
+
+* M2a: reference branch, diode-connected
+M2a REF REF N1 0 NMOS W=10u L=1u
+
+* M2b: mirror branch
+M2b OUT REF N2 0 NMOS W=10u L=1u
+
+* M3: scaling branch (Iout/k)
+M3 REF1 REF1 0 0 NMOS W=10u L=1u
+
+* Outputs
+* OUT node gives Iout ≈ Iref
+* SCALE node gives Iref/k
+
+VDD VDD 0 DC 3.3V

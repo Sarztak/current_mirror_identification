@@ -1,0 +1,33 @@
+* DISO-Amplifier
+.title DISO-Amplifier
+
+R1 net20 net8 10K
+R2 net17 net16 10K
+R3 net6 net12 10K
+I1 VDD net9 DC 0A
+M1 net5 net6 VDD VDD PMOS W=10u L=2u m=1
+M2 net1 net12 net19 net19 PMOS W=10u L=2u m=1
+M3 net19 net6 VDD VDD PMOS W=10u L=2u m=1
+M4 net20 net16 net18 net18 PMOS W=10u L=2u m=1
+M5 net18 net17 VDD VDD PMOS W=10u L=2u m=1
+M6 net17 net16 net14 net14 PMOS W=10u L=2u m=1
+M7 net14 net17 VDD VDD PMOS W=10u L=2u m=1
+M8 net6 net12 net13 net13 PMOS W=10u L=2u m=1
+M9 net13 net6 VDD VDD PMOS W=10u L=2u m=1
+M10 net16 net21 net10 net10 NMOS W=10u L=2u m=1
+M11 net1 net20 net22 net22 NMOS W=10u L=2u m=1
+M12 net3 net8 VSS VSS NMOS W=10u L=2u m=1
+M13 net22 net8 VSS VSS NMOS W=10u L=2u m=1
+M14 net23 net8 VSS VSS NMOS W=10u L=2u m=1
+M15 net8 net20 net23 net23 NMOS W=10u L=2u m=1
+M16 net12 net11 net10 net10 NMOS W=10u L=2u m=1
+M17 net10 net9 VSS VSS NMOS W=10u L=2u m=1
+M18 net9 net9 VSS VSS NMOS W=10u L=2u m=1
+M19 VDD net5 net4 VSS1 NMOS W=10u L=2u m=1
+M20 VDD net1 net3 VSS2 NMOS W=10u L=2u m=1
+C1 net4 GND 1pF
+C2 net1 GND 1pF
+M21 VSS net3 net4 VDD1 PMOS W=10u L=2u m=1
+M22 VSS net1 net5 VDD2 PMOS W=10u L=2u m=1
+
+.end

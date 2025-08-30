@@ -1,0 +1,16 @@
+* SISO-Amplifier
+.title SISO-Amplifier
+
+* Unsupported component: Siso_amp
+* Unsupported component: Siso_amp
+* Unsupported component: Siso_amp
+C1 Vo GND 1pF
+C2 net2 GND 1pF
+C3 net1 GND 1pF
+C4 net1 Vo 1pF
+C5 net2 Vo 1pF
+R1 Vo GND 10K
+R2 net2 GND 10K
+R3 net1 GND 10K
+
+.end

@@ -1,0 +1,18 @@
+* Comparator
+.title Comparator
+
+M1 net2 latch2 vdd! vdd! PMOS W=10u L=2u m=1
+M2 vout\+ latch2 vdd! vdd! PMOS W=10u L=2u m=1
+M3 vout\+ vout\- vdd! vdd! PMOS W=10u L=2u m=1
+M4 vout\- vout\+ vdd! vdd! PMOS W=10u L=2u m=1
+M5 vout\- latch1 vdd! vdd! PMOS W=10u L=2u m=1
+M6 net1 latch1 vdd! vdd! PMOS W=10u L=2u m=1
+M7 net4 latch3 GND GND NMOS W=10u L=2u m=1
+M8 net2 vinn net4 net4 NMOS W=10u L=2u m=1
+M9 net1 vinp net4 net4 NMOS W=10u L=2u m=1
+M10 net1 vrefn net4 net4 NMOS W=10u L=2u m=1
+M11 net2 vrefp net4 net4 NMOS W=10u L=2u m=1
+M12 vout\+ vout\- net2 net2 NMOS W=10u L=2u m=1
+M13 vout\- vout\+ net1 net1 NMOS W=10u L=2u m=1
+
+.end

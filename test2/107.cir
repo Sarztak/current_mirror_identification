@@ -1,0 +1,12 @@
+* LDO
+.title LDO
+
+M1 VOUT net2 VIN VOUT PMOS W=10u L=2u m=1
+R1 VOUT net3 10K
+R2 net1 GND 10K
+R3 VOUT net1 10K
+C1 net3 GND 1pF
+I1 VOUT GND DC 0A
+* Unsupported component: Diso_amp
+
+.end

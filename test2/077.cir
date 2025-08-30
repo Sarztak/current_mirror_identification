@@ -1,0 +1,37 @@
+* DISO-Amplifier
+.title DISO-Amplifier
+
+Q1 VEE net31 net22 PNP
+Q2 net32 net32 VCC PNP
+Q3 net17 net9 VCC PNP
+Q4 net10 net28 net29 PNP
+Q5 net9 net9 VCC PNP
+Q6 net28 net32 VCC PNP
+Q7 net1 net28 net30 PNP
+Q8 net17 net13 net31 NPN
+Q9 net17 net18 net38 NPN
+Q10 VCC net17 net18 NPN
+Q11 net31 net12 net14 NPN
+Q12 net7 net7 VEE NPN
+Q13 net28 net7 net23 NPN
+Q14 net10 net14 VEE NPN
+Q15 net32 vin net30 NPN
+Q16 net10 net2 net24 NPN
+Q17 net32 vip net29 NPN
+Q18 VCC net1 net2 NPN
+Q19 net1 net2 net25 NPN
+Q20 net31 net10 net12 NPN
+R1 net17 net13 10K
+R2 net31 net13 10K
+R3 net9 net7 10K
+R4 net18 net38 10K
+R5 net38 net22 10K
+R6 net14 VEE 10K
+R7 net12 VEE 10K
+R8 net25 VEE 10K
+R9 net23 VEE 10K
+R10 net2 VEE 10K
+R11 net24 VEE 10K
+C1 net17 net10 1pF
+
+.end

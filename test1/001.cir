@@ -1,0 +1,83 @@
+* Operational Amplifier Circuit
+* Carefully traced from the schematic
+
+.title Two-Stage Operational Amplifier
+
+* Supply Voltages
+VDD VDD 0 DC 5V
+VSS VSS 0 DC -5V
+
+* Input Voltages (differential pair inputs)
+VIN_P VIN_P 0 DC 0V AC 1V
+VIN_N VIN_N 0 DC 0V
+
+* Bias Voltage
+VBIAS VBIAS 0 DC 1.2V
+
+* Current Source (bias current)
+IBIAS VDD N_IBIAS DC 100uA
+
+* PMOS Current Mirror Load (Top - First Stage)
+M11 N1 N1 VDD VDD PMOS W=20u L=2u     ; Left side current mirror (diode connected)
+M12 N2 N1 VDD VDD PMOS W=20u L=2u     ; Right side current mirror
+
+* NMOS Differential Pair (Input Stage)
+M1 N1 VIN_P N_TAIL N_TAIL NMOS W=10u L=2u    ; Left input transistor
+M2 N2 VIN_N N_TAIL N_TAIL NMOS W=10u L=2u    ; Right input transistor
+
+* NMOS Current Source (Tail Current)
+M3 N_TAIL VBIAS VSS VSS NMOS W=5u L=4u       ; Tail current source
+
+* PMOS Cascode Current Source (Active Load)
+M21 N_CAS1 N_CAS1 VDD VDD PMOS W=15u L=2u    ; Cascode reference
+M22 N_OUT1 N_CAS1 VDD VDD PMOS W=15u L=2u    ; Cascode load
+
+* NMOS Cascode Current Mirror
+M31 N_CAS2 N_CAS2 N2 N2 NMOS W=8u L=2u      ; Cascode mirror reference
+M32 N_OUT1 N_CAS2 N_BIAS N_BIAS NMOS W=8u L=2u  ; Cascode mirror output
+
+* NMOS Bias Generation
+M_BIAS N_BIAS VBIAS VSS VSS NMOS W=6u L=3u   ; Bias generation
+
+* Second Stage - Common Source Amplifier
+M41 N_OUT VBIAS_2 VSS VSS NMOS W=40u L=1u    ; Output driver NMOS
+M42 N_OUT N_OUT1 VDD VDD PMOS W=80u L=1u     ; Output driver PMOS
+
+* Additional Current Sources and Mirrors
+M51 N_IBIAS N_IBIAS VDD VDD PMOS W=10u L=3u  ; Bias current mirror
+M52 N_BIAS2 N_IBIAS VDD VDD PMOS W=10u L=3u  ; Bias current mirror
+
+* Compensation Network
+CC N_OUT1 N_OUT 2p                           ; Compensation capacitor
+RC N_OUT1 N_RC 1k                           ; Compensation resistor
+* Note: N_RC connects to appropriate bias point
+
+* Output Stage Biasing
+VBIAS_2 VBIAS_2 0 DC 0.8V
+
+* Node connections based on careful analysis:
+* N1: Left differential pair drain, left PMOS mirror drain
+* N2: Right differential pair drain, right PMOS mirror drain, cascode reference
+* N_TAIL: Common source of differential pair
+* N_CAS1: Cascode reference for PMOS
+* N_CAS2: Cascode reference for NMOS  
+* N_OUT1: First stage output, second stage input
+* N_OUT: Final output
+* N_BIAS: Internal bias node
+* N_IBIAS: Bias current distribution node
+
+* MOSFET Models
+.model NMOS NMOS(
++ LEVEL=1 VTO=0.7 KP=50u GAMMA=0.37 PHI=0.65
++ LAMBDA=0.02 TOX=20n LD=0.2u WD=0.1u)
+
+.model PMOS PMOS(
++ LEVEL=1 VTO=-0.8 KP=25u GAMMA=0.45 PHI=0.65  
++ LAMBDA=0.03 TOX=20n LD=0.2u WD=0.1u)
+
+* Analysis
+.op
+.ac dec 10 1 100MEG
+.tran 1n 10u
+
+.end

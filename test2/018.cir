@@ -1,0 +1,23 @@
+* LDO
+.title LDO
+
+M1 net6 net17 GND GND NMOS W=10u L=2u m=1
+M2 net17 net17 GND GND NMOS W=10u L=2u m=1
+M3 net1 net1 GND GND NMOS W=10u L=2u m=1
+M4 net9 net1 GND GND NMOS W=10u L=2u m=1
+M5 net11 net13 net9 net9 NMOS W=10u L=2u m=1
+M6 net8 net10 net9 net9 NMOS W=10u L=2u m=1
+M7 net5 net6 net7 net7 PMOS W=10u L=2u m=1
+M8 net6 net6 net28 net28 PMOS W=10u L=2u m=1
+M9 net17 net11 net7 net7 PMOS W=10u L=2u m=1
+M10 net11 net8 net7 net7 PMOS W=10u L=2u m=1
+M11 net8 net8 net7 net7 PMOS W=10u L=2u m=1
+R1 net6 net7 10K
+R2 net28 net7 10K
+R3 net11 net31 10K
+R4 net5 net3 10K
+R5 net3 GND 10K
+C1 net3 net5 1pF
+C2 net31 net5 1pF
+
+.end

@@ -1,0 +1,19 @@
+* DISO-Amplifier
+.title DISO-Amplifier
+
+M1 vout net5 VSS VSS NMOS W=10u L=2u m=1
+M2 net1 net5 VSS VSS NMOS W=10u L=2u m=1
+M3 net6 net5 VSS VSS NMOS W=10u L=2u m=1
+M4 net3 net5 VSS VSS NMOS W=10u L=2u m=1
+M5 net4 net8 net3 net3 NMOS W=10u L=2u m=1
+M6 net2 net7 net3 net3 NMOS W=10u L=2u m=1
+M7 vout net4 VDD VDD PMOS W=10u L=2u m=1
+M8 net1 net1 VDD VDD PMOS W=10u L=2u m=1
+M9 net4 net1 VDD VDD PMOS W=10u L=2u m=1
+M10 net4 net2 VDD VDD PMOS W=10u L=2u m=1
+M11 net2 net2 VDD VDD PMOS W=10u L=2u m=1
+M12 net6 net6 net4 net4 PMOS W=10u L=2u m=1
+C1 vout GND 1pF
+C2 vout net6 1pF
+
+.end

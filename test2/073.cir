@@ -1,0 +1,28 @@
+* DIDO-Amplifier
+.title DIDO-Amplifier
+
+M1 net55 vcascp net45 net45 PMOS W=10u L=2u m=1
+M2 net41 vinn net36 net36 PMOS W=10u L=2u m=1
+M3 net60 vinp net36 net36 PMOS W=10u L=2u m=1
+M4 net51 net51 VDD VDD PMOS W=10u L=2u m=1
+M5 net55 net51 VDD VDD PMOS W=10u L=2u m=1
+M6 net45 vbm VDD VDD PMOS W=10u L=2u m=1
+M7 net36 vtail VDD VDD PMOS W=10u L=2u m=1
+M8 net25 vcascp$1 net32 net32 PMOS W=10u L=2u m=1
+M9 net32 vbm$1 VDD VDD PMOS W=10u L=2u m=1
+M10 net23 net23 VDD VDD PMOS W=10u L=2u m=1
+M11 net25 net23 VDD VDD PMOS W=10u L=2u m=1
+C1 net55 GND 1pF
+C2 net25 GND 1pF
+M12 net51 net41 GndA GndA NMOS W=10u L=2u m=1
+M13 net25 net41 GndA GndA NMOS W=10u L=2u m=1
+M14 net41 net41 GndA GndA NMOS W=10u L=2u m=1
+M15 net55 vbp net41 net41 NMOS W=10u L=2u m=1
+M16 net60 net60 GndA GndA NMOS W=10u L=2u m=1
+M17 net60 vcmfb GndA GndA NMOS W=10u L=2u m=1
+M18 net41 vcmfb GndA GndA NMOS W=10u L=2u m=1
+M19 net25 vbp$1 net60 net60 NMOS W=10u L=2u m=1
+M20 net55 net60 GndA GndA NMOS W=10u L=2u m=1
+M21 net23 net60 GndA GndA NMOS W=10u L=2u m=1
+
+.end

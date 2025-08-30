@@ -1,0 +1,10 @@
+* DIDO-Amplifier
+.title DIDO-Amplifier
+
+M1 net1 vb GND GND NMOS W=10u L=2u m=1
+M2 von vip net1 net1 NMOS W=10u L=2u m=1
+M3 vop vin net1 net1 NMOS W=10u L=2u m=1
+M4 von net3 VDD VDD PMOS W=10u L=2u m=1
+M5 vop net3 VDD VDD PMOS W=10u L=2u m=1
+
+.end

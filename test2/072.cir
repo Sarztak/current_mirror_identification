@@ -1,0 +1,13 @@
+* DISO-Amplifier
+.title DISO-Amplifier
+
+Q1 Vout VB -5V NPN
+Q2 net4 VB -5V NPN
+Q3 net3 V+ net4 NPN
+Q4 net2 V- net4 NPN
+Q5 Vout net3 5V PNP
+Q6 GND net2 net1 PNP
+Q7 net3 net1 5V PNP
+Q8 net2 net1 5V PNP
+
+.end

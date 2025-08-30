@@ -1,0 +1,26 @@
+* Bandgap
+.title Bandgap
+
+M1 net4 net3 VDD VDD PMOS W=10u L=2u m=1
+M2 net10 net2 VDD VDD PMOS W=10u L=2u m=1
+M3 net7 net2 VDD VDD PMOS W=10u L=2u m=1
+M4 net6 net2 VDD VDD PMOS W=10u L=2u m=1
+M5 net5 net2 VDD VDD PMOS W=10u L=2u m=1
+M6 net4 net2 VDD VDD PMOS W=10u L=2u m=1
+M7 net3 net2 VDD VDD PMOS W=10u L=2u m=1
+* Unsupported component: Diso_amp
+C1 net9 GND 1pF
+C2 net2 VDD 1pF
+M8 net7 net7 net9 net9 NMOS W=10u L=2u m=1
+M9 net9 net7 net8 net8 NMOS W=10u L=2u m=1
+M10 net6 net6 net8 net8 NMOS W=10u L=2u m=1
+M11 net8 net6 net14 net14 NMOS W=10u L=2u m=1
+M12 net12 net12 GND GND NMOS W=10u L=2u m=1
+M13 net11 net11 net12 net12 NMOS W=10u L=2u m=1
+M14 net13 net13 net11 net11 NMOS W=10u L=2u m=1
+M15 net3 net2 net13 net13 NMOS W=10u L=2u m=1
+Q1 GND GND net4 PNP
+R1 net14 GND 10K
+R2 net5 GND 10K
+
+.end

@@ -1,0 +1,17 @@
+* Comparator
+.title Comparator
+
+M1 net2 CLK$2 VDD1 VDD1 PMOS W=10u L=2u m=1
+M2 net3 CLK$2 VDD1 VDD1 PMOS W=10u L=2u m=1
+M3 VOUT1 VOUT2 net1 net1 PMOS W=10u L=2u m=1
+M4 VOUT2 VOUT1 net1 net1 PMOS W=10u L=2u m=1
+M5 net1 CLK$3' VDD2 VDD2 PMOS W=10u L=2u m=1
+M6 net4 CLK$1 GND GND NMOS W=10u L=2u m=1
+M7 net2 VIN1 net4 net4 NMOS W=10u L=2u m=1
+M8 net3 VIN2 net4 net4 NMOS W=10u L=2u m=1
+M9 VOUT1 net2 GND GND NMOS W=10u L=2u m=1
+M10 VOUT2 net3 GND GND NMOS W=10u L=2u m=1
+M11 VOUT1 VOUT2 GND GND NMOS W=10u L=2u m=1
+M12 VOUT2 VOUT1 GND GND NMOS W=10u L=2u m=1
+
+.end

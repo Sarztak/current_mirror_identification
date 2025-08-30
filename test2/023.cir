@@ -1,0 +1,19 @@
+* Comparator
+.title Comparator
+
+M1 net5 CLK net2 net2 PMOS W=10u L=2u m=1
+M2 net4 CLK net2 net2 PMOS W=10u L=2u m=1
+M3 net3 CLK net2 net2 PMOS W=10u L=2u m=1
+M4 OUTP OUTN net1 net1 PMOS W=10u L=2u m=1
+M5 OUTN OUTP net1 net1 PMOS W=10u L=2u m=1
+M6 net1 net3 net2 net2 PMOS W=10u L=2u m=1
+M7 net6 CLK GND GND NMOS W=10u L=2u m=1
+M8 net3 CLK GND GND NMOS W=10u L=2u m=1
+M9 OUTN net4 GND GND NMOS W=10u L=2u m=1
+M10 OUTP OUTN GND GND NMOS W=10u L=2u m=1
+M11 OUTN OUTP GND GND NMOS W=10u L=2u m=1
+M12 OUTP net5 GND GND NMOS W=10u L=2u m=1
+M13 net5 VINP net6 net6 NMOS W=10u L=2u m=1
+M14 net4 VINN net6 net6 NMOS W=10u L=2u m=1
+
+.end

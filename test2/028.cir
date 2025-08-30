@@ -1,0 +1,11 @@
+* Bandgap
+.title Bandgap
+
+Q1 net4 net4 net3 PNP
+Q2 net4 net4 net1 PNP
+R1 VREF net1 10K
+R2 VREF net2 10K
+R3 net2 net3 10K
+* Unsupported component: Diso_amp
+
+.end

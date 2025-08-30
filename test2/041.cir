@@ -1,0 +1,13 @@
+* Bandgap
+.title Bandgap
+
+R1 VOUT GND 10K
+R2 net1 net3 10K
+R3 VOUT net2 10K
+R4 VOUT net1 10K
+Q1 GND GND net3 PNP
+Q2 GND GND net2 PNP
+V1 net2 net4 DC 0V
+* Unsupported component: Diso_amp
+
+.end

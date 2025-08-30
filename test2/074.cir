@@ -1,0 +1,22 @@
+* DIDO-Amplifier
+.title DIDO-Amplifier
+
+C1 net23 net27 1pF
+C2 net28 net6 1pF
+R1 net27 net19 10K
+R2 net10 net28 10K
+M1 net33 net30 VSS VSS NMOS W=10u L=2u m=1
+M2 net6 net10 VSS VSS NMOS W=10u L=2u m=1
+M3 net32 net30 VSS VSS NMOS W=10u L=2u m=1
+M4 net23 net19 VSS VSS NMOS W=10u L=2u m=1
+M5 net19 net31 net32 net32 NMOS W=10u L=2u m=1
+M6 net10 net31 net33 net33 NMOS W=10u L=2u m=1
+M7 net23 net99 VDD VDD PMOS W=10u L=2u m=1
+M8 net20 vin- net16 net16 PMOS W=10u L=2u m=1
+M9 net10 net29 net14 net14 PMOS W=10u L=2u m=1
+M10 net19 net29 net20 net20 PMOS W=10u L=2u m=1
+M11 net14 vin+ net16 net16 PMOS W=10u L=2u m=1
+M12 net16 net8 VDD net99 PMOS W=10u L=2u m=1
+M13 net6 net8 VDD VDD PMOS W=10u L=2u m=1
+
+.end

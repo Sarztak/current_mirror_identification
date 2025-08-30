@@ -1,0 +1,8 @@
+* SISO-Amplifier
+.title SISO-Amplifier
+
+M1 VDD IN OUT VSS1 NMOS W=10u L=2u m=1
+M2 OUT VGG2 GND GND NMOS W=10u L=2u m=1
+V1 VGG2 VSS2 DC 0V
+
+.end

@@ -1,0 +1,11 @@
+* Bandgap
+.title Bandgap
+
+R1 net4 GND 10K
+R2 net5 net4 10K
+M1 net3 net1 VDD VDD PMOS W=10u L=2u m=1
+M2 net1 net1 VDD VDD PMOS W=10u L=2u m=1
+Q1 net3 net3 net4 NPN
+Q2 net1 net3 net5 NPN
+
+.end

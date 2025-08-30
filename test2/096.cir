@@ -1,0 +1,8 @@
+* SISO-Amplifier
+.title SISO-Amplifier
+
+* Unsupported component: Diso_amp
+R1 GND net5 10K
+R2 net5 OUT 10K
+
+.end

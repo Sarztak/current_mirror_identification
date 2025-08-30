@@ -1,0 +1,8 @@
+* SISO-Amplifier
+.title SISO-Amplifier
+
+M1 net1 net4 net2 net2 NMOS W=10u L=2u m=1
+M2 net2 net3 GND GND NMOS W=10u L=2u m=1
+R1 VDD net1 10K
+
+.end

@@ -1,0 +1,12 @@
+* DIDO-Amplifier
+.title DIDO-Amplifier
+
+I1 net3 VSS DC 0A
+V1 net4 GND DC 0V
+M1 net2 net4 net3 net3 NMOS W=10u L=2u m=1
+M2 net1 net4 net3 net3 NMOS W=10u L=2u m=1
+R1 net3 VSS 10K
+R2 VDD net2 10K
+R3 VDD net1 10K
+
+.end

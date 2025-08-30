@@ -1,0 +1,16 @@
+* Bandgap
+.title Bandgap
+
+R1 vss! net6 10K
+R2 net3 net1 10K
+R3 net1 net2 10K
+R4 net2 net4 10K
+R5 net1 vss! 10K
+Q1 vss! vss! net3 PNP
+Q2 vss! vss! net4 PNP
+M1 net3 net7 VDD VDD PMOS W=10u L=2u m=1
+M2 net6 net7 VDD VDD PMOS W=10u L=2u m=1
+M3 net2 net7 VDD VDD PMOS W=10u L=2u m=1
+* Unsupported component: Diso_amp
+
+.end
