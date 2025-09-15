@@ -60,7 +60,7 @@ VBIAS_2 VBIAS_2 0 DC 0.8V
 * N2: Right differential pair drain, right PMOS mirror drain, cascode reference
 * N_TAIL: Common source of differential pair
 * N_CAS1: Cascode reference for PMOS
-* N_CAS2: Cascode reference for NMOS  
+* N_CAS2: Cascode reference for NMOS
 * N_OUT1: First stage output, second stage input
 * N_OUT: Final output
 * N_BIAS: Internal bias node
@@ -72,12 +72,12 @@ VBIAS_2 VBIAS_2 0 DC 0.8V
 + LAMBDA=0.02 TOX=20n LD=0.2u WD=0.1u)
 
 .model PMOS PMOS(
-+ LEVEL=1 VTO=-0.8 KP=25u GAMMA=0.45 PHI=0.65  
++ LEVEL=1 VTO=-0.8 KP=25u GAMMA=0.45 PHI=0.65
 + LAMBDA=0.03 TOX=20n LD=0.2u WD=0.1u)
 
 * Analysis
-.op
-.ac dec 10 1 100MEG
+* .op
+* .ac dec 10 1 100MEG
 .tran 1n 10u
 
 .end
