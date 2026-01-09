@@ -1,0 +1,15 @@
+LTspice 24.1.9 for Windows
+Circuit: C:\Users\sar31\Desktop\current mirror identification\ltspice\Draft1.net
+Start Time: Sun Aug 31 17:03:53 2025
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 27
+method = trap
+.OP point found by inspection.
+.step 
+Total elapsed time: 0.054 seconds.
+
+Files loaded:
+C:\Users\sar31\Desktop\current mirror identification\ltspice\Draft1.net
+
